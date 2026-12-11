@@ -42,7 +42,8 @@ ros2 launch articubot_one robot_hardware.launch.py \
   lidar_serial_port:=/dev/serial/by-id/LIDAR_DEVICE
 ```
 
-On the Ubuntu desktop, start SLAM and RViz:
+On the Ubuntu desktop, start SLAM and RViz. After SLAM reaches its active
+lifecycle state, this launch opens keyboard teleop in a separate GNOME Terminal:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -50,18 +51,11 @@ source ~/bot_ws/install/setup.bash
 ros2 launch articubot_one physical_mapping.launch.py
 ```
 
-In another desktop terminal, run keyboard teleop:
-
-```bash
-source /opt/ros/jazzy/setup.bash
-source ~/bot_ws/install/setup.bash
-ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args \
-  -p stamped:=true -p frame_id:=base_link -p speed:=0.15 -p turn:=0.5
-```
-
 Use `i` to move forward, `,` to reverse, `j`/`l` to turn, and `k` to stop.
-Start slowly in a clear area. Save the finished map from another sourced desktop
-terminal:
+The RViz top-down camera is fixed at the `map` origin rather than following the
+robot. Start slowly in a clear area. To disable the automatically opened
+keyboard terminal, pass `start_keyboard_teleop:=false`. Save the finished map
+from another sourced desktop terminal:
 
 ```bash
 mkdir -p ~/bot_ws/maps
