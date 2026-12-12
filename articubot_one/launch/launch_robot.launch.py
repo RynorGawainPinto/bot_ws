@@ -38,7 +38,11 @@ def generate_launch_description():
         remappings=[('/cmd_vel_out', '/diff_cont/cmd_vel')],
     )
 
-    controller_params_file = os.path.join(package_share, 'config', 'my_controllers.yaml')
+    controller_params_file = os.path.join(
+        package_share,
+        'config',
+        'my_controllers_hardware.yaml',
+    )
     controller_manager = Node(
         package='controller_manager',
         executable='ros2_control_node',

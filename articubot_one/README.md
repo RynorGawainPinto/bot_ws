@@ -42,6 +42,11 @@ ros2 launch articubot_one robot_hardware.launch.py \
   lidar_serial_port:=/dev/serial/by-id/LIDAR_DEVICE
 ```
 
+The physical hardware launch uses
+`config/my_controllers_hardware.yaml`, which swaps the controller's left/right
+wheel-joint associations to compensate for the reversed wheel-side response
+observed on this robot. Gazebo continues to use `config/my_controllers.yaml`.
+
 On the Ubuntu desktop, start SLAM and RViz. After SLAM reaches its active
 lifecycle state, this launch opens keyboard teleop in a separate GNOME Terminal:
 
@@ -50,6 +55,9 @@ source /opt/ros/jazzy/setup.bash
 source ~/bot_ws/install/setup.bash
 ros2 launch articubot_one physical_mapping.launch.py
 ```
+
+Use only the keyboard terminal opened by this launch; do not run a second
+`teleop_twist_keyboard` node.
 
 Use `i` to move forward, `,` to reverse, `j`/`l` to turn, and `k` to stop.
 The RViz top-down camera is fixed at the `map` origin rather than following the
